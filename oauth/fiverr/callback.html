@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fiverr sign-in return — Muse for AceBuilds</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 40rem; padding: 0 1rem; line-height: 1.5; }
+  code { word-break: break-all; background: #f2f2f2; padding: 0.75rem; display: block; border-radius: 0.5rem; }
+  button { font-size: 1rem; padding: 0.6rem 1.2rem; margin-top: 1rem; }
+  .err { color: #b00020; }
+</style>
+</head>
+<body>
+<h1>Fiverr sign-in return</h1>
+<div id="ok" hidden>
+  <p>Fiverr sent back a one-time sign-in code. Copy the full address of this page
+     (shown below) and paste it to Muse. The code works once, expires in minutes,
+     and is useless without the matching verifier that never leaves Muse's machine.</p>
+  <code id="cburl"></code>
+  <button id="copy" type="button">Copy this page's address</button>
+  <p id="copied" hidden>Copied. You can close this tab.</p>
+</div>
+<div id="bad" hidden>
+  <p class="err" id="errtext"></p>
+  <p>Copy the full address of this page and paste it to Muse so the failure can be read exactly.</p>
+  <code id="cburl2"></code>
+</div>
+<script>
+  var q = new URLSearchParams(window.location.search);
+  if (q.get("error")) {
+    document.getElementById("bad").hidden = false;
+    document.getElementById("errtext").textContent =
+      "Fiverr returned an error: " + q.get("error") +
+      (q.get("error_description") ? " — " + q.get("error_description") : "");
+    document.getElementById("cburl2").textContent = window.location.href;
+  } else if (q.get("code")) {
+    document.getElementById("ok").hidden = false;
+    document.getElementById("cburl").textContent = window.location.href;
+    document.getElementById("copy").addEventListener("click", function () {
+      navigator.clipboard.writeText(window.location.href).then(function () {
+        document.getElementById("copied").hidden = false;
+      });
+    });
+  } else {
+    document.getElementById("bad").hidden = false;
+    document.getElementById("errtext").textContent =
+      "This page only does something when Fiverr redirects here after a sign-in approval.";
+    document.getElementById("cburl2").textContent = window.location.href;
+  }
+</script>
+</body>
+</html>
